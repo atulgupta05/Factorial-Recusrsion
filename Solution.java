@@ -1,14 +1,21 @@
-class Solution {
-    public boolean isArmstrong(int n) {
-        int dup = n;
-        int sum = 0;
-        int digi = (int) (Math.log10(n) + 1);
-        while (n > 0) {
-            int rem = n % 10;
-            n = n / 10;
-            sum = sum + (int) Math.pow(rem, digi);
+import java.util.*;
 
+class Solution {
+    public int[] divisors(int n) {
+        List<Integer> list = new ArrayList<>();
+
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) {
+                list.add(i);
+            }
         }
-        return (dup == sum);
+
+        // Convert list to array
+        int[] arr = new int[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            arr[i] = list.get(i);
+        }
+
+        return arr;
     }
 }
