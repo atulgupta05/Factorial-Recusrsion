@@ -1,25 +1,17 @@
-import java.util.*;
-
 class Solution {
-    public int[] divisors(int n) {
-        List<Integer> list = new ArrayList<>();
+    public boolean isPrime(int n) {
 
-        for (int i = 1; i <= Math.sqrt(n); i++) {
+        if (n <= 1) return false;  // 0,1,- numbers are not prime
+
+        int count = 0;
+
+        for (int i = 1; i * i <= n; i++) {
             if (n % i == 0) {
-                list.add(i);
-                if (n / i != i) {
-                    list.add(n / i);
-                }
+                count++;
+                if (n / i != i) count++;
             }
         }
-        Collections.sort(list);
 
-        // Convert list to array
-        int[] arr = new int[list.size()];
-        for (int i = 0; i < list.size(); i++) {
-            arr[i] = list.get(i);
-        }
-
-        return arr;
+        return count == 2;
     }
 }
