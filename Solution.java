@@ -1,11 +1,10 @@
 class Solution {
-    public int GCD(int n1, int n2) {
-        // Using Euclid's algorithm
-        while (n2 != 0) {
-            int temp = n2;
-            n2 = n1 % n2;
-            n1 = temp;
+    public int factorial(int n) {
+        // Base case
+        if (n == 0 || n == 1) {
+            return 1;
         }
-        return n1;
+        // Recursive case
+        return n * factorial(n - 1);
     }
 }
